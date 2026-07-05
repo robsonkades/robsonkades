@@ -1,6 +1,6 @@
 <!-- ╔══════════════════════════════════════════════════════════════╗ -->
 <!--   robsonkades · profile README                                    -->
-<!--   dica: mantenha este arquivo em github.com/robsonkades/robsonkades -->
+<!--   note: keep this file at github.com/robsonkades/robsonkades       -->
 <!-- ╚══════════════════════════════════════════════════════════════╝ -->
 
 <p align="center">
@@ -23,31 +23,31 @@
 $ whoami --verbose
 
   role     Software Architect @ Ambev Tech
-  focus    latência baixa, throughput alto, alocação zero
+  focus    low latency, high throughput, zero allocation
   stack    Java 17+ · Spring Boot · Microservices · AWS · Kafka
-  degree   MBA em Arquitetura de Software
-  mantra   "medir antes de otimizar — e otimizar até o profiler ficar sem graça"
+  degree   MBA in Software Architecture
+  mantra   "measure before you optimize — then optimize until the profiler gets bored"
 ```
 
-Arquiteto de software com obsessão saudável por **performance de JVM**. Passo o dia
-projetando sistemas distribuídos que precisam aguentar tráfego de verdade — e as noites
-espremendo nanossegundos de bibliotecas Java com APIs zero-reflection e virtual threads.
+Software architect with a healthy obsession for **JVM performance**. I spend my days
+designing distributed systems that have to survive real traffic — and my nights
+squeezing nanoseconds out of Java libraries with zero-reflection APIs and virtual threads.
 
 ---
 
-### ⚡ Signature builds — leaderboard de throughput
+### ⚡ Signature builds — throughput leaderboard
 
-| projeto | o que faz | número que importa |
+| project | what it does | the number that matters |
 |:--|:--|:--|
-| **[uuidv7](https://github.com/robsonkades/uuidv7)** | Gerador UUIDv7 (RFC 9562) para Java 17+ — monotônico, zero-allocation, GraalVM native-image ready | `248M IDs/s` single-thread · `1.4B/s` em batch |
-| **[fletch](https://github.com/robsonkades/fletch)** | Extração de XML declarativa e forward-only sobre Woodstox/StAX — sem reflection | `0` reflection · streaming puro |
-| **[vscode-express-snippets](https://github.com/robsonkades/vscode-express-snippets)** | Snippets p/ scaffolding de controllers & services em Node/Express | `12★` de dev feliz |
+| **[uuidv7](https://github.com/robsonkades/uuidv7)** | UUIDv7 generator (RFC 9562) for Java 17+ — monotonic, zero-allocation, GraalVM native-image ready | `248M IDs/s` single-thread · `1.4B/s` batched |
+| **[fletch](https://github.com/robsonkades/fletch)** | Declarative, forward-only XML extraction on top of Woodstox/StAX — no reflection | `0` reflection · pure streaming |
+| **[vscode-express-snippets](https://github.com/robsonkades/vscode-express-snippets)** | Snippets for scaffolding controllers & services in Node/Express | `12★` of happy devs |
 
-> Todo número acima é reproduzível — abra o repo, rode o benchmark, me prove errado. 😏
+> Every number above is reproducible — clone the repo, run the benchmark, prove me wrong. 😏
 
 ---
 
-### 🧰 Ferramentas de trabalho
+### 🧰 Tools of the trade
 
 <p>
   <img src="https://img.shields.io/badge/Java-0C1018?style=flat-square&logo=openjdk&logoColor=22D3EE"/>
@@ -64,7 +64,7 @@ espremendo nanossegundos de bibliotecas Java com APIs zero-reflection e virtual 
 
 ---
 
-### 📊 Telemetria do perfil
+### 📊 Profile telemetry
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=robsonkades&show_icons=true&hide_border=true&bg_color=0C1018&title_color=22D3EE&icon_color=FB923C&text_color=8B98A9&include_all_commits=true"/>
@@ -72,11 +72,11 @@ espremendo nanossegundos de bibliotecas Java com APIs zero-reflection e virtual 
 </p>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=robsonkades&hide_border=true&background=0C1018&stroke=1B2735&ring=22D3EE&fire=FB923C&currStreakLabel=22D3EE&sideLabels=8B98A9&dates=5A7183&currStreakNum=E6EDF3&sideNums=E6EDF3"/>
+  <img src="https://streak-stats.demolab.com?user=robsonkades&hide_border=true&background=0C1018&stroke=1B2735&ring=22D3EE&fire=FB923C&currStreakLabel=22D3EE&sideLabels=8B98A9&dates=5A7183&currStreakNum=E6EDF3&sideNums=E6EDF3"/>
 </p>
 
 ---
 
 <p align="center">
-  <em class="mono">// building things that run hot and stay boring in production.</em>
+  <em>// building things that run hot and stay boring in production.</em>
 </p>
