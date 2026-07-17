@@ -37,11 +37,11 @@ squeezing nanoseconds out of Java libraries with zero-reflection APIs and virtua
 
 ### ⚡ Signature builds — throughput leaderboard
 
-| project | what it does | the number that matters |
-|:--|:--|:--|
-| **[uuidv7](https://github.com/robsonkades/uuidv7)** | UUIDv7 generator (RFC 9562) for Java 17+ — monotonic, zero-allocation, GraalVM native-image ready | `248M IDs/s` single-thread · `1.4B/s` batched |
-| **[fletch](https://github.com/robsonkades/fletch)** | Declarative, forward-only XML extraction on top of Woodstox/StAX — no reflection | `0` reflection · pure streaming |
-| **[vscode-express-snippets](https://github.com/robsonkades/vscode-express-snippets)** | Snippets for scaffolding controllers & services in Node/Express | `12★` of happy devs |
+| project | what it does |
+|:--|:--|
+| **[uuidv7](https://github.com/robsonkades/uuidv7)** | Ultra-fast RFC 9562 UUIDv7 generator for Java 17+. 248M IDs/s single-thread, 1.4B/s in batch with zero-allocation bulk APIs. Monotonic, virtual-thread aware, GraalVM native-image ready. No dependencies |
+| **[fletch](https://github.com/robsonkades/fletch)** | Fast, declarative XML extraction for Java. Fletch reads a document in a single forward pass of its own byte-level scanning engine and materializes exactly the values you ask for — no DOM tree, no reflection, no annotations, no code generation, no dependencies. |
+| **[vscode-express-snippets](https://github.com/robsonkades/vscode-express-snippets)** | Snippets for scaffolding controllers & services in Node/Express |
 
 > Every number above is reproducible — clone the repo, run the benchmark, prove me wrong. 😏
 
