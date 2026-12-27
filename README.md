@@ -1,82 +1,35 @@
-<!-- ╔══════════════════════════════════════════════════════════════╗ -->
-<!--   robsonkades · profile README                                    -->
-<!--   note: keep this file at github.com/robsonkades/robsonkades       -->
-<!-- ╚══════════════════════════════════════════════════════════════╝ -->
+![Robson Kades · Software Architect](./assets/banner.svg)
 
-<p align="center">
-  <img src="./assets/banner.svg" alt="Robson Kades — High-Performance JVM" width="100%"/>
-</p>
+[LinkedIn](https://www.linkedin.com/in/robsonkades/) · [Português (Brasil)](./README.pt-BR.md)
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/robsonkades/">
-    <img src="https://img.shields.io/badge/LinkedIn-0C1018?style=flat-square&logo=linkedin&logoColor=22D3EE" alt="LinkedIn"/>
-  </a>
-  <a href="https://github.com/ambevtech">
-    <img src="https://img.shields.io/badge/@ambevtech-0C1018?style=flat-square&logo=github&logoColor=22D3EE" alt="Ambev Tech"/>
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=robsonkades&style=flat-square&color=22D3EE&label=profile+views" alt="views"/>
-</p>
+I'm Robson, a software architect at [Ambev Tech](https://github.com/ambevtech) in Brazil.
+I design distributed systems with **Java**, **Spring Boot** and **Kafka** on **AWS**.
+In my open source projects, I measure how design choices affect memory use and latency on the JVM.
 
----
+## Inside my Java projects
 
-```console
-$ whoami --verbose
+### [UUIDv7](https://github.com/robsonkades/uuidv7) · Time-ordered IDs
 
-  role     Software Architect @ Ambev Tech
-  focus    low latency, high throughput, zero allocation
-  stack    Java 17+ · Spring Boot · Microservices · AWS · Kafka
-  degree   MBA in Software Architecture
-  mantra   "measure before you optimize — then optimize until the profiler gets bored"
-```
+In a [single-threaded JMH benchmark][uuid-bench], generating a UUID as a string and copying its ASCII
+bytes into a buffer allocated **112 bytes per ID**. Writing the 36 ASCII bytes directly into a reusable
+buffer brought allocation down to **nearly zero**.
 
-Software architect with a healthy obsession for **JVM performance**. I spend my days
-designing distributed systems that have to survive real traffic — and my nights
-squeezing nanoseconds out of Java libraries with zero-reflection APIs and virtual threads.
+### [Fletch](https://github.com/robsonkades/fletch) · XML to Java records
 
----
+An XML order lists the total before the line items. [Fletch's cursor](https://github.com/robsonkades/fletch#quick-start)
+lets you read the items first and come back to the total without building a DOM tree.
 
-### ⚡ Signature builds — throughput leaderboard
+### [Chronel](https://github.com/robsonkades/chronel) · Spring Boot scheduler
 
-| project | what it does |
-|:--|:--|
-| **[uuidv7](https://github.com/robsonkades/uuidv7)** | Ultra-fast RFC 9562 UUIDv7 generator for Java 17+. 248M IDs/s single-thread, 1.4B/s in batch with zero-allocation bulk APIs. Monotonic, virtual-thread aware, GraalVM native-image ready. No dependencies |
-| **[fletch](https://github.com/robsonkades/fletch)** | Fast, declarative XML extraction for Java. Fletch reads a document in a single forward pass of its own byte-level scanning engine and materializes exactly the values you ask for — no DOM tree, no reflection, no annotations, no code generation, no dependencies. |
-| **[vscode-express-snippets](https://github.com/robsonkades/vscode-express-snippets)** | Snippets for scaffolding controllers & services in Node/Express |
+Chronel coordinates workers through a shared SQL table. In [60-second tests with five JVMs][chronel-bench],
+the workers completed about **75,000 jobs/s** per database. Each job only incremented a counter.
+The p95 start delay was **146 ms** on SQL Server, **359 ms** on MySQL and **561 ms** on PostgreSQL.
 
-> Every number above is reproducible — clone the repo, run the benchmark, prove me wrong. 😏
+## More tools
 
----
+- [Spring Boot mTLS Client](https://github.com/robsonkades/spring-boot-starter-mtls-client) rotates client certificates without restarting the service.
+- [xmldsig](https://github.com/robsonkades/xmldsig) signs Brazilian electronic invoices and verifies the integrity of signed XML elements.
+- [agent-skills](https://github.com/robsonkades/agent-skills) installs and tracks skill versions for Claude Code, Codex and other coding agents.
 
-### 🧰 Tools of the trade
-
-<p>
-  <img src="https://img.shields.io/badge/Java-0C1018?style=flat-square&logo=openjdk&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/Spring_Boot-0C1018?style=flat-square&logo=springboot&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/GraalVM-0C1018?style=flat-square&logo=oracle&logoColor=FB923C"/>
-  <img src="https://img.shields.io/badge/AWS-0C1018?style=flat-square&logo=amazonwebservices&logoColor=FB923C"/>
-  <img src="https://img.shields.io/badge/Apache_Kafka-0C1018?style=flat-square&logo=apachekafka&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-0C1018?style=flat-square&logo=postgresql&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/Redis-0C1018?style=flat-square&logo=redis&logoColor=FB923C"/>
-  <img src="https://img.shields.io/badge/Docker-0C1018?style=flat-square&logo=docker&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/Kubernetes-0C1018?style=flat-square&logo=kubernetes&logoColor=22D3EE"/>
-  <img src="https://img.shields.io/badge/Terraform-0C1018?style=flat-square&logo=terraform&logoColor=FB923C"/>
-</p>
-
----
-
-### 📊 Profile telemetry
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=robsonkades&show_icons=true&hide_border=true&bg_color=0C1018&title_color=22D3EE&icon_color=FB923C&text_color=8B98A9&include_all_commits=true"/>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=robsonkades&layout=compact&hide_border=true&bg_color=0C1018&title_color=22D3EE&text_color=8B98A9&langs_count=8"/>
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=robsonkades&hide_border=true&background=0C1018&stroke=1B2735&ring=22D3EE&fire=FB923C&currStreakLabel=22D3EE&sideLabels=8B98A9&dates=5A7183&currStreakNum=E6EDF3&sideNums=E6EDF3"/>
-</p>
-
----
-
-<p align="center">
-  <em>// building things that run hot and stay boring in production.</em>
-</p>
+[uuid-bench]: https://github.com/robsonkades/uuidv7/blob/854609fd43345a752d3e099660ff601083de2eab/docs/benchmarks.md#ascii-output-on-one-platform-thread
+[chronel-bench]: https://github.com/robsonkades/chronel/blob/9488633b30b4286ec84de03a15458cc0d3184dd5/docs/en/benchmarks.md

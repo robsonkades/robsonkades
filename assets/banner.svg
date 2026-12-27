@@ -1,105 +1,116 @@
-<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-label="Robson Kades — Software Architect. High-Performance JVM. Peak throughput 248M ops per second.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="name">
+  <title id="name">Robson Kades · Software Architect</title>
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0C1018"/>
-      <stop offset="1" stop-color="#080B12"/>
+    <radialGradient id="sky" cx="78%" cy="48%" r="65%">
+      <stop stop-color="#103955"/>
+      <stop offset=".55" stop-color="#0d1d33"/>
+      <stop offset="1" stop-color="#091321"/>
+    </radialGradient>
+    <linearGradient id="trace">
+      <stop stop-color="#0d263f" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#275980"/>
+      <stop offset="1" stop-color="#2e7191"/>
     </linearGradient>
-    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0"   stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.7"/>
-      <stop offset="1"   stop-color="#22D3EE" stop-opacity="0"/>
+    <linearGradient id="fade">
+      <stop offset=".48" stop-color="black"/>
+      <stop offset=".66" stop-color="white"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-80%" width="140%" height="260%">
-      <feGaussianBlur stdDeviation="2.6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-
+    <mask id="board">
+      <rect width="1200" height="320" rx="20" fill="url(#fade)"/>
+    </mask>
+    <linearGradient id="edge">
+      <stop stop-color="#73fff6"/>
+      <stop offset=".55" stop-color="#45d7ff"/>
+      <stop offset="1" stop-color="#4284fa"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".85" y2=".8">
+      <stop stop-color="#209caa"/>
+      <stop offset=".55" stop-color="#186295"/>
+      <stop offset="1" stop-color="#193d7a"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#184c68"/>
+      <stop offset=".47" stop-color="#0e2d48"/>
+      <stop offset=".5" stop-color="#224669"/>
+      <stop offset=".53" stop-color="#101f3d"/>
+      <stop offset="1" stop-color="#0a172a"/>
+    </linearGradient>
+    <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0 88 44M88 0 0 44" stroke="#6297cc" stroke-width=".8" opacity=".18"/>
+      <circle cx="44" cy="22" r="1.6" fill="#7ecafa" opacity=".3"/>
+    </pattern>
+    <path id="plate" d="M-130 -6 -12 -65Q0 -71 12 -65L130 -6Q142 0 130 6L12 65Q0 71 -12 65L-130 6Q-142 0 -130 -6Z"/>
+    <g id="layer" stroke-linejoin="round">
+      <path d="M-136 0V21Q-136 25 -130 28L-12 87Q0 93 12 87L130 28Q136 25 136 21V0Z"
+            fill="url(#side)" stroke="#3875a5" stroke-width="1.5"/>
+      <use xlink:href="#plate" fill="#122f52" stroke="url(#edge)" stroke-width="2"/>
+      <path d="M-120 23l17 8.5m9 4.5 6 3m9 4.5 6 3" fill="none" stroke="#6df6e5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M47 59.5 86 40" stroke="#33658e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="111" cy="28" r="3.5" fill="#ffad68"/>
+    </g>
+    <path id="input" d="M574 303 710 235V190L818 136"/>
+    <path id="output" d="M1044 157 1124 117V68L1264 -2"/>
     <style>
-      .name   { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; }
-      .mono   { font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", monospace; }
-
-      .wave-main { animation: scroll 6s linear infinite; }
-      .wave-back { animation: scroll 9.5s linear infinite; }
-      @keyframes scroll { to { transform: translateX(-400px); } }
-
-      .flow { animation: flow 5s linear infinite; }
-      @keyframes flow {
-        0%   { transform: translateX(0);      opacity: 0; }
-        8%   { opacity: 1; }
-        92%  { opacity: 1; }
-        100% { transform: translateX(1260px); opacity: 0; }
+      .label { font: 600 23px 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace; letter-spacing: 4px }
+      .name { font: 700 86px 'Segoe UI', system-ui, sans-serif; letter-spacing: -3.5px }
+      .topics { font: 400 29px 'Segoe UI', system-ui, sans-serif }
+      @media (max-width: 620px) {
+        .mark { transform: translateY(-6px) scale(1.4) }
+        .label { font-size: 40px; letter-spacing: 2px; transform: translate(14px, 30px) }
+        .name { font-size: 102px; letter-spacing: -4px; transform: translateY(45px) }
+        .topics { display: none }
+        .traces { transform: translateX(60px) }
       }
-
-      .blink { animation: blink 1.4s ease-in-out infinite; }
-      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
-
-      .pulse { animation: pulse 2.6s ease-in-out infinite; }
-      @keyframes pulse { 0%,100%{opacity:.78} 50%{opacity:1} }
-
-      @media (prefers-reduced-motion: reduce) {
-        .wave-main, .wave-back, .flow, .blink, .pulse { animation: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        .signal { animation: transmit 4s ease-in-out both }
+        @keyframes transmit {
+          from { stroke-dashoffset: 46 }
+          to { stroke-dashoffset: -338 }
+        }
       }
     </style>
   </defs>
 
-  <!-- backdrop -->
-  <rect width="1200" height="300" fill="url(#bgGrad)"/>
-
-  <!-- faint benchmark grid -->
-  <g stroke="#16202E" stroke-width="1">
-    <line x1="0" y1="222" x2="1200" y2="222"/>
-    <line x1="0" y1="262" x2="1200" y2="262"/>
-    <g opacity="0.5">
-      <line x1="120"  y1="210" x2="120"  y2="300"/>
-      <line x1="300"  y1="210" x2="300"  y2="300"/>
-      <line x1="480"  y1="210" x2="480"  y2="300"/>
-      <line x1="660"  y1="210" x2="660"  y2="300"/>
-      <line x1="840"  y1="210" x2="840"  y2="300"/>
-      <line x1="1020" y1="210" x2="1020" y2="300"/>
+  <rect width="1200" height="320" rx="20" fill="url(#sky)"/>
+  <g mask="url(#board)">
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <g fill="none" stroke="url(#trace)" stroke-width="2" stroke-linejoin="round">
+      <g class="traces">
+        <path d="M548 282 684 214V177L818 110M602 326 736 259V220L838 169M680 341 770 296V246L867 197"/>
+        <path d="M570 -10 728 69V95L814 138M653 -22 773 38V64L842 98"/>
+        <use xlink:href="#input" stroke="#26728a"/>
+        <use xlink:href="#input" class="signal" stroke="#65f7e7" stroke-dasharray="44 400" stroke-width="3"/>
+        <circle cx="710" cy="235" r="5" fill="#0b1a2f" stroke="#49dcca"/>
+        <circle cx="773" cy="64" r="4" fill="#0b1a2f" stroke="#49dcca"/>
+        <circle cx="770" cy="296" r="4" fill="#ffad68" stroke="none"/>
+      </g>
+      <path d="M1062 160 1160 209V246L1210 271M1040 178 1133 224V268L1210 307"/>
+      <path d="M1018 136 1098 96V48L1206 -6M1060 180 1150 135V86L1206 58M1082 196 1176 149V106L1206 91"/>
+      <use xlink:href="#output" stroke="#26728a"/>
+      <use xlink:href="#output" class="signal" stroke="#65f7e7" stroke-dasharray="44 400" stroke-width="3"/>
+      <circle cx="1124" cy="68" r="5" fill="#0b1a2f" stroke="#49dcca"/>
+      <circle cx="1133" cy="224" r="5" fill="#ffad68" stroke="none"/>
     </g>
   </g>
 
-  <!-- activity floor: two scrolling waveforms (parallax) -->
-  <g clip-path="none">
-    <g class="wave-back">
-      <path d="M0,268 C50,250 150,250 200,268 C250,286 350,286 400,268 C450,250 550,250 600,268 C650,286 750,286 800,268 C850,250 950,250 1000,268 C1050,286 1150,286 1200,268 C1250,250 1350,250 1400,268 C1450,286 1550,286 1600,268 C1650,250 1750,250 1800,268 C1850,286 1950,286 2000,268"
-            fill="none" stroke="#12414E" stroke-width="2"/>
+  <!-- Three layers share the same footprint. The initials sit on the top plane. -->
+  <g transform="translate(932 100)">
+    <use xlink:href="#layer" y="104"/>
+    <use xlink:href="#layer" y="52"/>
+    <use xlink:href="#layer"/>
+    <use xlink:href="#plate" fill="url(#lid)" stroke="url(#edge)" stroke-width="2.5"/>
+    <use xlink:href="#plate" transform="scale(.87)" fill="none" stroke="#67f7ff" opacity=".5"/>
+    <g transform="matrix(1 -.5 1 .5 0 0)" fill="#f2ffff">
+      <path fill-rule="evenodd" d="M-51 30V-30H-25Q-4 -30 -4 -11Q-4 2 -16 7L-1 30H-19L-31 10H-36V30ZM-36 -17V-3H-26Q-19 -3 -19 -10Q-19 -17 -26 -17Z"/>
+      <path d="M4 -30H19V-6L38 -30H56L33 -2L57 30H38L23 9L19 14V30H4Z"/>
     </g>
-    <g class="wave-main">
-      <path d="M0,262 C50,240 150,240 200,262 C250,284 350,284 400,262 C450,240 550,240 600,262 C650,284 750,284 800,262 C850,240 950,240 1000,262 C1050,284 1150,284 1200,262 C1250,240 1350,240 1400,262 C1450,284 1550,284 1600,262 C1650,240 1750,240 1800,262 C1850,284 1950,284 2000,262"
-            fill="none" stroke="#22D3EE" stroke-width="2.4" filter="url(#glow)"/>
-    </g>
   </g>
 
-  <!-- streaming IDs (particles) -->
-  <g fill="#22D3EE">
-    <circle class="flow" cx="0" cy="262" r="2.4" style="animation-delay:0s"/>
-    <circle class="flow" cx="0" cy="258" r="1.8" style="animation-delay:-1.3s"/>
-    <circle class="flow" cx="0" cy="266" r="2.1" style="animation-delay:-2.2s"/>
-    <circle class="flow" cx="0" cy="260" r="1.6" style="animation-delay:-3.1s"/>
-    <circle class="flow" cx="0" cy="264" r="2.3" style="animation-delay:-4.0s"/>
+  <g transform="translate(66 0)">
+    <path class="mark" d="M0 88 10 68H20L10 88ZM18 88 28 68H38L28 88Z" fill="#ffad68"/>
+    <text class="label" x="56" y="86" fill="#76eee5">SOFTWARE ARCHITECT</text>
+    <text class="name" x="-4" y="181" fill="#f5f9ff">Robson Kades</text>
+    <text class="topics" y="243" fill="#c0d3e6">JVM performance · Distributed systems</text>
   </g>
-
-  <!-- floor accent line -->
-  <rect x="0" y="298" width="1200" height="2" fill="url(#floor)"/>
-
-  <!-- LEFT: identity -->
-  <text class="mono" x="62" y="104" fill="#5A7183" font-size="12" letter-spacing="3.5">SOFTWARE ARCHITECT — AMBEV TECH</text>
-  <text class="name" x="60" y="160" fill="#E6EDF3" font-size="53" font-weight="700">Robson Kades</text>
-  <text class="mono" x="62" y="192" fill="#8B98A9" font-size="14.5">High-Performance JVM  ·  Distributed Systems  ·  AWS</text>
-
-  <!-- divider -->
-  <line x1="742" y1="78" x2="742" y2="196" stroke="#1B2735" stroke-width="1"/>
-
-  <!-- RIGHT: live benchmark readout -->
-  <circle class="blink" cx="772" cy="93" r="4" fill="#22D3EE"/>
-  <text class="mono" x="786" y="98" fill="#5A7183" font-size="12" letter-spacing="2.5">uuidv7 · RFC 9562 · LIVE</text>
-
-  <g class="pulse">
-    <text class="name" x="770" y="158" fill="#FB923C" font-size="46" font-weight="700">248M</text>
-  </g>
-  <text class="mono" x="918" y="158" fill="#8B98A9" font-size="18">ops/s</text>
-
-  <text class="mono" x="772" y="190" fill="#7C8DA0" font-size="13">1.4 B/s batched · zero-allocation · virtual-thread aware</text>
 </svg>
